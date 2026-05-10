@@ -1,0 +1,44 @@
+<p>WAP to check palindrome no. in html</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Palindrome Checker</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; }
+        input, button { padding: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Palindrome Checker</h2>
+    <input type="number" id="numInput" placeholder="Enter a number">
+    <button onclick="checkPalindrome()">Check Number</button>
+    <p id="result"></p>
+
+    <script>
+        function checkPalindrome() {
+            let n = parseInt(document.getElementById('numInput').value);
+            let original = n;
+            let reversed = 0;
+
+            // Same digit extraction logic as C
+            while (n > 0) {
+                let remainder = n % 10;
+                reversed = (reversed * 10) + remainder;
+                n = Math.floor(n / 10);
+            }
+
+            const resultElement = document.getElementById('result');
+            if (original === reversed) {
+                resultElement.innerText = original + " is a Palindrome!";
+                resultElement.style.color = "green";
+            } else {
+                resultElement.innerText = original + " is NOT a Palindrome.";
+                resultElement.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
